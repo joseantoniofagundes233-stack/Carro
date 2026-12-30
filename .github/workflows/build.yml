@@ -10,6 +10,7 @@ jobs:
           mkdir -p ~/.local/share/godot/export_templates ~/.config/godot build
           mv /root/.local/share/godot/export_templates/4.4.1.stable ~/.local/share/godot/export_templates/
           mv /root/.config/godot/editor_settings-4*.tres ~/.config/godot/
+          for z in SuperDrift*.zip; do unzip -o "$z"; done
           cat mapa.gz.part* | gunzip > mapa.glb
           godot --headless --import
           godot --headless --export-debug Android build/superdrift.apk
