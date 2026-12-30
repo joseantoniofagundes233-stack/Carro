@@ -1,0 +1,18 @@
+name: APK
+on: [push, workflow_dispatch]
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    container: barichello/godot-ci:4.4.1
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p ~/.local/share/godot/export_templates ~/.config/godot build
+          mv /root/.local/share/godot/export_templates/4.4.1.stable ~/.local/share/godot/export_templates/
+          mv /root/.config/godot/editor_settings-4*.tres ~/.config/godot/
+          cat mapa.gz.part* | gunzip > mapa.glb
+          godot --headless --import
+          godot --headless --export-debug Android build/superdrift.apk
+          test -s build/superdrift.apk
+      - uses: actions/upload-artifact@v4
+        with: {name: SuperDrift-APK, path: build/superdrift.apk}
